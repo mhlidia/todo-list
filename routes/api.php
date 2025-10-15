@@ -1,5 +1,6 @@
 <?php
 
+//use App\Http\Controllers\Api\CategoryController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -18,7 +19,11 @@ use Illuminate\Support\Facades\Route;
     return $request->user();
 });*/
 
-Route::get('/task', function(){
+/*Route::get('/task', function(){
     return 'Task List';
-});
+});*/
 //verificar la basededatos.sqlti que aparece en el video
+
+Route::apiResource('categories', App\Http\Controllers\Api\CategoryController::class);
+Route::apiResource('tags', App\Http\Controllers\Api\TagController::class);
+Route::apiResource('tasks', App\Http\Controllers\Api\TaskController::class);
